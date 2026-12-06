@@ -104,7 +104,7 @@ code('''
 # Dự đoán trên valid (2000 ảnh tự nhiên) -> COCO json -> chấm
 import json, glob
 best = f"{OUT}/checkpoint_best_total.pth"
-m = RFDETRLarge(pretrain_weights=best, resolution=RES)
+m = RFDETRLarge(pretrain_weights=best, resolution=RES, num_classes=9)
 print("class_names:", m.class_names)
 gt = json.load(open(f"{COCO}/valid/_annotations.coco.json"))
 cat_by_name = {c["name"]: c["id"] for c in gt["categories"]}

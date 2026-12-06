@@ -60,7 +60,8 @@ Train sau chuyển ít hơn data card 20 box (box ≤1 px bị loại). Nguồn 
 |---|---|
 | `scripts/yolo_to_coco.py` | Chạy trên dữ liệu thật; số ảnh/box khớp data card (test đúng 5.368) |
 | `scripts/eval_coco.py` | Dùng nhãn thật làm dự đoán → mAP50-95 = 1,0, AR = 1,0 mọi lớp; có lát cắt ngày/đêm, thời tiết, cảnh từ `manifest.csv` |
-| `kaggle/rfdetr_bdd100k.ipynb` | **Kiểm tra cú pháp và đối chiếu tên tham số với mã nguồn rfdetr 1.13.0. Chưa chạy trên GPU/Kaggle** |
+| Luồng RF-DETR end-to-end (CPU, `RFDETRNano`, 24 ảnh train, 1 epoch, 384 px) | **Chạy được**: tải pretrained, đọc dataset COCO do script sinh ra, tự nhận **9 lớp** và tên lớp (`training_config.json`), sinh `checkpoint_best_total.pth`, `predict` → COCO json → `eval_coco.py` chạy hết. Số mAP của lần thử này vô nghĩa (≈0,007) vì chỉ là kiểm tra đường ống |
+| `kaggle/rfdetr_bdd100k.ipynb` | Kiểm tra cú pháp, tên tham số đối chiếu mã nguồn rfdetr 1.13.0, và các ô dữ liệu/dự đoán/chấm đã được thử bằng smoke test trên. **Chưa chạy trên GPU/Kaggle với bản L** |
 
 Chưa có số liệu huấn luyện nào. Chưa xác nhận: cách RF-DETR đưa ảnh 16:9 về hình vuông (nhiều khả năng kéo giãn), VRAM thực tế của bản L ở 704/1024/1280, thời gian mỗi epoch trên T4/P100.
 
