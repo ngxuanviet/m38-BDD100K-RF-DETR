@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# dữ liệu và trọng số không đưa vào git
+data/
+coco/
+coco_out/
+output/
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.zip
