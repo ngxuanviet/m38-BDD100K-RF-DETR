@@ -117,6 +117,8 @@ for k in range(0, len(names_sorted), 8):
     dets = dets if isinstance(dets, list) else [dets]
     for f, d in zip(batch, dets):
         for (x0, y0, x1, y1), s, c in zip(d.xyxy, d.confidence, d.class_id):
+            if int(c) >= len(m.class_names):   # ô 'không có vật thể' xuất hiện khi ngưỡng rất thấp
+                continue
             preds.append({"image_id": files[f], "category_id": cat_by_name[m.class_names[int(c)]],
                           "bbox": [float(x0), float(y0), float(x1 - x0), float(y1 - y0)], "score": float(s)})
 json.dump(preds, open(f"{OUT}/preds_valid.json", "w")); print(len(preds), "dự đoán")
