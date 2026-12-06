@@ -15,6 +15,16 @@ from PIL import Image
 SPLIT_OUT = {"train": "train", "val": "valid", "test": "test"}
 
 
+def link_or_copy(src, dst, copy=False):
+    """Symlink (nhanh, tiết kiệm đĩa); nếu không được (vd. Windows không có quyền) thì copy."""
+    if copy:
+        shutil.copy2(src, dst); return
+    try:
+        os.symlink(Path(src).resolve(), dst)
+    except OSError:
+        shutil.copy2(src, dst)
+
+
 def read_names(src: Path):
     names = {}
     for line in (src / "data.yaml").read_text(encoding="utf-8").splitlines():
@@ -40,10 +50,7 @@ def convert_split(src, dst, split, names, keep, copy, id_offset):
         w, h = Image.open(img).size
         target = out / img.name
         if not target.exists():
-            if copy:
-                shutil.copy2(img, target)
-            else:
-                os.symlink(img.resolve(), target)
+            link_or_copy(img, target, copy)
         images.append({"id": iid, "file_name": img.name, "width": w, "height": h})
         lab = lab_dir / (img.stem + ".txt")
         if not lab.exists():
